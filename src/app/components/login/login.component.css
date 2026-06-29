@@ -1,0 +1,77 @@
+.login-page {
+  background: linear-gradient(135deg, #5D2C0C 0%, #B26335 50%, #DDA35C 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(93, 44, 12, 0.2);
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.login-card h2 {
+  color: #5D2C0C;
+  font-weight: 700;
+}
+
+.btn-login {
+  background: #B26335;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.btn-login:hover {
+  background: #5D2C0C;
+  transform: translateY(-2px);
+}
+
+.btn-registro {
+  background: transparent;
+  color: #5D2C0C;
+  border: 2px solid #5D2C0C;
+  padding: 10px;
+  font-weight: 600;
+}
+.btn-registro:hover {
+  background: #5D2C0C;
+  color: white;
+}
+
+.btn-admin {
+  background: #5D2C0C;
+  color: white;
+  padding: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+.btn-admin:hover {
+  background: #3B3A1E;
+  transform: translateY(-2px);
+}
+
+.btn-alumno {
+  background: #DDA35C;
+  color: #5D2C0C;
+  padding: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+.btn-alumno:hover {
+  background: #C4914A;
+  color: white;
+  transform: translateY(-2px);
+}

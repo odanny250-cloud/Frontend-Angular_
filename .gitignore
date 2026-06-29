@@ -1,5 +1,4 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
+# See https://docs.github.com/getting-started/installing-github
 # Compiled output
 /dist
 /tmp
@@ -18,7 +17,7 @@ yarn-error.log
 .c9/
 *.launch
 .settings/
-*.sublime-workspace
+.sublime-workspace
 
 # Visual Studio Code
 .vscode/*
@@ -37,8 +36,27 @@ yarn-error.log
 /libpeerconnection.log
 testem.log
 /typings
-__screenshots__/
+_screenshots_
 
+# ============================================
+# Archivos de sistema (agregado por Danny)
+# ============================================
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.tmp
+*.swp
+*.swo
+*.log
+
+# Archivos de editor
+.vscode/
+.idea/
+
+# Archivos de respaldo
+*~
+*.bak
 # System files
 .DS_Store
 Thumbs.db

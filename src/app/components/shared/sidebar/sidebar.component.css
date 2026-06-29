@@ -1,0 +1,35 @@
+.sidebar {
+  background: #5D2C0C;
+  min-height: 100vh;
+  padding: 20px 0;
+  position: fixed;
+  width: 200px;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+}
+
+.sidebar .nav-link {
+  color: rgba(255,255,255,0.8);
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 4px 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.sidebar .nav-link.active {
+  background: #DDA35C;
+  color: #5D2C0C;
+}
+
+.sidebar .nav-link i {
+  margin-right: 10px;
+}
+
+.sidebar h4 {
+  color: #DDA35C;
+}

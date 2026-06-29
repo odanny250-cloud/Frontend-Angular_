@@ -1,0 +1,22 @@
+<div class="sidebar">
+    <h4 class="text-white text-center py-3">📚 Biblioteca</h4>
+    <hr class="border-light">
+    <nav class="nav flex-column">
+        <a class="nav-link" (click)="seleccionarSeccion('libros')">
+            <i class="bi bi-book"></i> Libros
+        </a>
+        <a class="nav-link" (click)="seleccionarSeccion('autores')">
+            <i class="bi bi-pencil"></i> Autores
+        </a>
+        <a class="nav-link" (click)="seleccionarSeccion('prestamos')">
+            <i class="bi bi-clock-history"></i> Préstamos
+        </a>
+        <a class="nav-link" (click)="seleccionarSeccion('alumnos')">
+            <i class="bi bi-people"></i> Alumnos
+        </a>
+        <hr class="border-light">
+        <a class="nav-link text-danger" (click)="cerrarSesion()">
+            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+        </a>
+    </nav>
+</div>

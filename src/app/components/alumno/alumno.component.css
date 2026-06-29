@@ -1,0 +1,122 @@
+.navbar-custom {
+  background: linear-gradient(135deg, #5D2C0C 0%, #B26335 100%);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+  color: white !important;
+}
+
+.sidebar-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.sidebar-tabs .btn {
+  border-radius: 25px;
+  padding: 8px 20px;
+  font-weight: 500;
+  background: white;
+  border: 1px solid #B26335;
+  color: #5D2C0C;
+}
+
+.sidebar-tabs .btn.active {
+  background: #B26335;
+  color: white;
+  border-color: #B26335;
+}
+
+.sidebar-tabs .btn:hover {
+  background: #E3DECA;
+  border-color: #5D2C0C;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(93, 44, 12, 0.1);
+  border: none;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card .card-header {
+  background: #E3DECA;
+  color: #5D2C0C;
+  font-weight: 600;
+  border-bottom: 3px solid #B26335;
+  border-radius: 12px 12px 0 0;
+}
+
+.badge-activo {
+  background: #B26335;
+  color: white;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+.badge-devuelto {
+  background: #A9A08A;
+  color: white;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+.btn-success {
+  background: #B26335;
+  border: none;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #5D2C0C;
+}
+
+.btn-success:disabled {
+  background: #A9A08A;
+  cursor: not-allowed;
+}
+
+.modal {
+  background: rgba(0,0,0,0.4);
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1050;
+  overflow: auto;
+}
+
+.modal-dialog {
+  margin: 50px auto;
+  max-width: 500px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+  border-bottom: 3px solid #B26335;
+}
+
+.modal-footer {
+  border-top: 1px solid #E3DECA;
+}
+
+.modal-backdrop {
+  display: none;
+}
