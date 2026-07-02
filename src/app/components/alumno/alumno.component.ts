@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, DestroyRef, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ApiService } from '../../services/api.service';
 import { Libro, Autor, Prestamo } from '../../models/models';
 
@@ -13,6 +14,9 @@ import { Libro, Autor, Prestamo } from '../../models/models';
   styleUrls: ['./alumno.component.css']
 })
 export class AlumnoComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
+  private cdr = inject(ChangeDetectorRef);
+
   alumnoId: number = 0;
   alumnoNombre: string = '';
   alumnoControl: string = '';
@@ -21,6 +25,7 @@ export class AlumnoComponent implements OnInit {
   libros: Libro[] = [];
   autores: Autor[] = [];
   prestamos: Prestamo[] = [];
+  isLoading = false;
 
   mostrarModalPrestamo: boolean = false;
   libroSeleccionado: number = 0;
@@ -43,27 +48,77 @@ export class AlumnoComponent implements OnInit {
   }
 
   cargarDatosAlumno() {
-    this.apiService.getAlumno(this.alumnoId).subscribe(data => {
-      this.alumnoNombre = `${data.nombre} ${data.apaterno} ${data.amaterno || ''}`;
-      this.alumnoControl = data.numero_control;
-    });
+    this.apiService.getAlumno(this.alumnoId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (data) => {
+          this.alumnoNombre = `${data.nombre} ${data.apaterno} ${data.amaterno || ''}`;
+          this.alumnoControl = data.numero_control || 'No disponible';
+          console.log('Datos del alumno:', data);
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error('Error al cargar alumno:', err);
+          this.alumnoNombre = 'Alumno no encontrado';
+          this.alumnoControl = '---';
+          this.cdr.detectChanges();
+        }
+      });
   }
 
   cargarSeccion(seccion: string) {
     this.seccionActual = seccion;
-    if (seccion === 'libros') {
-      this.apiService.getLibros().subscribe(data => this.libros = data);
-    } else if (seccion === 'autores') {
-      this.apiService.getAutores().subscribe(data => this.autores = data);
-    } else if (seccion === 'prestamos') {
-      this.apiService.getPrestamosByAlumno(this.alumnoId).subscribe(data => this.prestamos = data);
-    }
-  }
+    this.isLoading = true;
+    this.libros = [];
+    this.autores = [];
+    this.prestamos = [];
 
-  // ✅ FUNCIÓN AGREGADA (estaba faltando)
-  formatFecha(fecha: string | undefined): string {
-    if (!fecha) return '-';
-    return fecha.split('T')[0];
+    if (seccion === 'libros') {
+      this.apiService.getLibros()
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: (data) => {
+            this.libros = data;
+            this.isLoading = false;
+            this.cdr.detectChanges();
+          },
+          error: (err) => {
+            console.error('Error al cargar libros:', err);
+            this.isLoading = false;
+            this.cdr.detectChanges();
+          }
+        });
+    } else if (seccion === 'autores') {
+      this.apiService.getAutores()
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: (data) => {
+            this.autores = data;
+            this.isLoading = false;
+            this.cdr.detectChanges();
+          },
+          error: (err) => {
+            console.error('Error al cargar autores:', err);
+            this.isLoading = false;
+            this.cdr.detectChanges();
+          }
+        });
+    } else if (seccion === 'prestamos') {
+      this.apiService.getPrestamosByAlumno(this.alumnoId)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe({
+          next: (data) => {
+            this.prestamos = data;
+            this.isLoading = false;
+            this.cdr.detectChanges();
+          },
+          error: (err) => {
+            console.error('Error al cargar préstamos:', err);
+            this.isLoading = false;
+            this.cdr.detectChanges();
+          }
+        });
+    }
   }
 
   abrirModalPrestamo(libroId: number) {
@@ -85,13 +140,19 @@ export class AlumnoComponent implements OnInit {
       libro_id: this.libroSeleccionado,
       alumno_id: this.alumnoId,
       fecha_devolucion: this.fechaDevolucion
-    }).subscribe({
+    })
+    .pipe(takeUntilDestroyed(this.destroyRef))
+    .subscribe({
       next: () => {
         this.mostrarModalPrestamo = false;
         alert('✅ Préstamo solicitado con éxito');
         this.cargarSeccion('prestamos');
+        this.cdr.detectChanges();
       },
-      error: (err) => alert('❌ ' + (err.error?.error || 'Error al solicitar préstamo'))
+      error: (err) => {
+        alert('❌ ' + (err.error?.error || 'Error al solicitar préstamo'));
+        this.cdr.detectChanges();
+      }
     });
   }
 
@@ -102,9 +163,9 @@ export class AlumnoComponent implements OnInit {
     }
   }
 
-  getEstadoClass(estado: string): string {
-    if (estado === 'activo') return 'badge-activo';
-    if (estado === 'devuelto') return 'badge-devuelto';
-    return 'badge-vencido';
+  // ✅ FUNCIÓN AGREGADA PARA FORMATEAR FECHAS
+  formatFecha(fecha: string | undefined): string {
+    if (!fecha) return '-';
+    return fecha.split('T')[0];
   }
 }

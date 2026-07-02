@@ -5,7 +5,7 @@
             <i class="bi bi-book"></i> Biblioteca - Alumno
         </a>
         <div class="ms-auto">
-            <span class="text-white me-3" id="nombreAlumno">{{ alumnoNombre }}</span>
+            <span class="text-white me-3">{{ alumnoNombre }}</span>
             <span class="text-white-50 me-3">Control: {{ alumnoControl }}</span>
             <button class="btn btn-outline-light btn-sm" (click)="cerrarSesion()">
                 <i class="bi bi-box-arrow-right"></i> Salir
@@ -17,7 +17,7 @@
 <div class="container py-4">
     <!-- Pestañas -->
     <div class="sidebar-tabs">
-        <button class="btn" [class.active]="seccionActual === 'libros'" 
+        <button class="btn" [class.active]="seccionActual === 'libros'"
                 (click)="cargarSeccion('libros')">
             <i class="bi bi-book"></i> Catálogo de Libros
         </button>
@@ -31,7 +31,9 @@
         </button>
     </div>
 
-    <!-- Libros -->
+    <!-- ============================================ -->
+    <!-- SECCIÓN: LIBROS -->
+    <!-- ============================================ -->
     <div *ngIf="seccionActual === 'libros'">
         <div class="card">
             <div class="card-header">
@@ -39,7 +41,21 @@
                 <span class="badge bg-primary float-end">{{ libros.length }} disponibles</span>
             </div>
             <div class="card-body">
-                <div class="row g-3" *ngIf="libros.length > 0; else emptyLibros">
+                <!-- ✅ LOADING -->
+                <div *ngIf="isLoading" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Cargando libros...</p>
+                </div>
+
+                <!-- ✅ SIN DATOS -->
+                <div *ngIf="!isLoading && libros.length === 0" class="text-center py-5">
+                    <p class="text-muted">No hay libros disponibles</p>
+                </div>
+
+                <!-- ✅ CON DATOS -->
+                <div *ngIf="!isLoading && libros.length > 0" class="row g-3">
                     <div class="col-md-4 col-lg-3" *ngFor="let libro of libros">
                         <div class="card h-100">
                             <div class="card-body">
@@ -48,7 +64,7 @@
                                     <i class="bi bi-person"></i> {{ libro.autor_nombre || 'Autor no encontrado' }}
                                 </p>
                                 <p class="card-text">
-                                    <span class="badge" [class.bg-success]="libro.cantidad_disponible > 0" 
+                                    <span class="badge" [class.bg-success]="libro.cantidad_disponible > 0"
                                           [class.bg-danger]="libro.cantidad_disponible <= 0">
                                         {{ libro.cantidad_disponible > 0 ? '✅ Disponible' : '❌ Agotado' }}
                                     </span>
@@ -56,7 +72,7 @@
                                 </p>
                             </div>
                             <div class="card-footer bg-white">
-                                <button class="btn btn-sm btn-success w-100" 
+                                <button class="btn btn-sm btn-success w-100"
                                         [disabled]="libro.cantidad_disponible <= 0"
                                         (click)="abrirModalPrestamo(libro.id!)">
                                     {{ libro.cantidad_disponible > 0 ? '📖 Solicitar' : 'No disponible' }}
@@ -65,14 +81,13 @@
                         </div>
                     </div>
                 </div>
-                <ng-template #emptyLibros>
-                    <p class="text-muted text-center">No hay libros disponibles</p>
-                </ng-template>
             </div>
         </div>
     </div>
 
-    <!-- Autores -->
+    <!-- ============================================ -->
+    <!-- SECCIÓN: AUTORES -->
+    <!-- ============================================ -->
     <div *ngIf="seccionActual === 'autores'">
         <div class="card">
             <div class="card-header">
@@ -80,7 +95,21 @@
                 <span class="badge bg-primary float-end">{{ autores.length }} registrados</span>
             </div>
             <div class="card-body">
-                <div class="row g-3" *ngIf="autores.length > 0; else emptyAutores">
+                <!-- ✅ LOADING -->
+                <div *ngIf="isLoading" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Cargando autores...</p>
+                </div>
+
+                <!-- ✅ SIN DATOS -->
+                <div *ngIf="!isLoading && autores.length === 0" class="text-center py-5">
+                    <p class="text-muted">No hay autores registrados</p>
+                </div>
+
+                <!-- ✅ CON DATOS -->
+                <div *ngIf="!isLoading && autores.length > 0" class="row g-3">
                     <div class="col-md-4 col-lg-3" *ngFor="let autor of autores">
                         <div class="card h-100">
                             <div class="card-body text-center">
@@ -91,14 +120,13 @@
                         </div>
                     </div>
                 </div>
-                <ng-template #emptyAutores>
-                    <p class="text-muted text-center">No hay autores registrados</p>
-                </ng-template>
             </div>
         </div>
     </div>
 
-    <!-- Mis Préstamos -->
+    <!-- ============================================ -->
+    <!-- SECCIÓN: MIS PRÉSTAMOS -->
+    <!-- ============================================ -->
     <div *ngIf="seccionActual === 'prestamos'">
         <div class="card">
             <div class="card-header">
@@ -106,7 +134,21 @@
                 <span class="badge bg-primary float-end">{{ prestamos.length }} registros</span>
             </div>
             <div class="card-body">
-                <div class="table-responsive" *ngIf="prestamos.length > 0; else emptyPrestamos">
+                <!-- ✅ LOADING -->
+                <div *ngIf="isLoading" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Cargando tus préstamos...</p>
+                </div>
+
+                <!-- ✅ SIN DATOS -->
+                <div *ngIf="!isLoading && prestamos.length === 0" class="text-center py-5">
+                    <p class="text-muted">No tienes préstamos activos</p>
+                </div>
+
+                <!-- ✅ CON DATOS -->
+                <div *ngIf="!isLoading && prestamos.length > 0" class="table-responsive">
                     <table class="table table-striped table-hover">
                         <thead>
                             <tr>
@@ -121,9 +163,9 @@
                             <tr *ngFor="let p of prestamos">
                                 <td>{{ p.id }}</td>
                                 <td>{{ p.libro?.titulo || p.libro_id }}</td>
-
-<td>{{ formatFecha(p.fecha_prestamo) }}</td>
-<td>{{ formatFecha(p.fecha_devolucion) }}</td>                                <td>
+                                <td>{{ formatFecha(p.fecha_prestamo) }}</td>
+                                <td>{{ formatFecha(p.fecha_devolucion) }}</td>
+                                <td>
                                     <span [class]="p.estado === 'activo' ? 'badge-activo' : 'badge-devuelto'">
                                         {{ p.estado }}
                                     </span>
@@ -132,9 +174,6 @@
                         </tbody>
                     </table>
                 </div>
-                <ng-template #emptyPrestamos>
-                    <p class="text-muted text-center">No tienes préstamos activos</p>
-                </ng-template>
             </div>
         </div>
     </div>
